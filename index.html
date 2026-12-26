@@ -1,8 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark" data-bs-theme="dark">
+<html lang="pt-BR" data-theme="dark" data-bs-theme="dark" class="no-theme-transition">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('portfolio-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+      document.documentElement.setAttribute('data-bs-theme', saved);
+    })();
+  </script>
   <title>Mickael Dias Soares | Desenvolvedor Fullstack &amp; Engenharia de Software</title>
   <meta name="description" content="Portfólio de Mickael Dias Soares. Desenvolvedor Fullstack com mais de 10 anos de experiência em infraestrutura corporativa, redes e governança de TI. Especialista em Node.js, PostgreSQL, IA Facial, PWA e Cloud.">
   <meta name="keywords" content="mickael dias soares, desenvolvedor fullstack, nodejs, postgresql, supabase, pwa, face-api, cloudflare workers, portaria 671, ti suporte ms">
@@ -38,7 +45,7 @@
         <span class="fs-4 gradient-text navbar-brand-text">&lt;Mickael Dias /&gt;</span>
       </a>
 
-      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <button class="navbar-toggler border-0 navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menu">
         <i class="fa-solid fa-bars fs-3"></i>
       </button>
 
@@ -46,6 +53,9 @@
         <ul class="navbar-nav ms-auto me-3 align-items-center">
           <li class="nav-item">
             <a class="nav-link nav-link-custom active" href="#hero">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#sobre">Sobre</a>
           </li>
           <li class="nav-item">
             <a class="nav-link nav-link-custom" href="#technologies">Especialidades</a>
@@ -135,6 +145,98 @@
             <span class="tech-badge badge-postgres"><i class="fa-solid fa-database"></i> PostgreSQL</span>
             <span class="tech-badge badge-ai"><i class="fa-solid fa-brain"></i> IA Facial (Face-API)</span>
             <span class="tech-badge badge-cloudflare"><i class="fa-solid fa-cloud"></i> Cloudflare</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       2.5. SOBRE & EXPERIÊNCIA PROFISSIONAL
+       ========================================================================== -->
+  <section id="sobre" class="section-padding about-section">
+    <div class="container">
+      <div class="text-center section-header">
+        <span class="section-subtitle">Trajetória &amp; Experiência</span>
+        <h2 class="section-title">Sobre Mim &amp; Experiência Profissional</h2>
+        <p class="text-muted mx-auto" style="max-width: 680px;">
+          Mais de uma década de vivência em infraestrutura corporativa e governança de TI aplicada à engenharia de software fullstack em produção.
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <!-- Coluna Esquerda: Perfil & Métricas -->
+        <div class="col-lg-5">
+          <div class="glass-card about-card h-100">
+            <div class="about-availability mb-3">
+              <span class="status-dot"></span>
+              Disponível para Contratação &amp; Projetos Remotos
+            </div>
+
+            <h3 class="fs-4 mb-3">Visão de Ponta a Ponta</h3>
+            <p class="about-bio mb-3">
+              Sou <strong>Mickael Dias Soares</strong>, Desenvolvedor Fullstack com <strong>+10 anos de experiência em infraestrutura corporativa, redes e governança de TI</strong>.
+            </p>
+            <p class="about-bio mb-4">
+              Atuo na concepção, arquitetura e entrega de aplicações web resilientes e escaláveis, unindo regras de negócio complexas, alta performance, segurança da informação e conformidade regulatória (<strong>Portaria 671 MTE</strong> e <strong>LGPD</strong>).
+            </p>
+
+            <div class="about-stats-grid mt-auto">
+              <div class="about-stat-item">
+                <span class="about-stat-value gradient-text">+10</span>
+                <span class="about-stat-label">Anos em TI &amp; Infra</span>
+              </div>
+              <div class="about-stat-item">
+                <span class="about-stat-value gradient-text">11+</span>
+                <span class="about-stat-label">Projetos em Produção</span>
+              </div>
+              <div class="about-stat-item">
+                <span class="about-stat-value gradient-text">100%</span>
+                <span class="about-stat-label">Foco em LGPD &amp; SLA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Linha do Tempo / Pilares de Experiência -->
+        <div class="col-lg-7">
+          <div class="glass-card about-card h-100">
+            <h3 class="fs-4 mb-4">Experiência &amp; Atuação</h3>
+
+            <div class="experience-timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <span class="timeline-period"><i class="fa-solid fa-code me-1"></i> Atual • Sistemas SaaS &amp; Projetos Sob Medida</span>
+                  <h4 class="timeline-role">Desenvolvedor Fullstack &amp; Arquiteto de Software</h4>
+                  <p class="timeline-desc">
+                    Concepção e entrega de plataformas SaaS em produção (PontoSmart REP-P com IA Facial, Agendamento Multi-Tenant, Sistema de Cobrança PIX, Condo Access e Portal de Chamados) utilizando React 19, Next.js, TypeScript, Node.js, NestJS, Prisma e PostgreSQL/Supabase.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <span class="timeline-period"><i class="fa-solid fa-shield-halved me-1"></i> Contínuo • Cloud, Edge &amp; Observabilidade</span>
+                  <h4 class="timeline-role">Engenharia Cloud, DevOps &amp; Segurança (LGPD / MTE)</h4>
+                  <p class="timeline-desc">
+                    Arquitetura com Cloudflare Workers (Cold-Start Proxy), armazenamento Cloudflare R2 com URLs pré-assinadas, isolamento Row-Level Security (RLS), cache RAM Zero-Polling e monitoramento preventivo de SSL e Certificado A1 ICP-Brasil.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item mb-0">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <span class="timeline-period"><i class="fa-solid fa-server me-1"></i> +10 Anos • Base Corporativa</span>
+                  <h4 class="timeline-role">Infraestrutura Corporativa, Redes &amp; Governança de TI</h4>
+                  <p class="timeline-desc mb-0">
+                    Administração de servidores Windows/Linux, redes corporativas, Active Directory / Azure AD, gestão de incidentes com SLA rigoroso e sustentação de ambientes críticos orientada às boas práticas ITIL.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -612,6 +714,158 @@
                   <span class="mini-pill">Tailwind v4</span>
                 </div>
                 <button type="button" class="btn-gallery-trigger" data-gallery-project="condo_access" title="Expandir Galeria">
+                  <i class="fa-solid fa-expand"></i> Telas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 8: Landing Page Dra. Patrícia Botelho Marandola -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="web">
+          <div class="glass-card project-card">
+            <div class="project-img-wrapper" data-gallery-project="lp_patricia" role="button" tabindex="0" title="Clique para expandir e ver telas">
+              <img src="assets/project_lp_patricia.png" alt="Landing Page Dra. Patrícia Botelho Marandola - Estética Avançada" class="project-img">
+              <div class="project-img-overlay">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                <span>Ver Telas em Alta Resolução</span>
+              </div>
+              <span class="project-badge-cat">Web • Estética &amp; Saúde</span>
+              <span class="project-photo-count"><i class="fa-solid fa-image"></i> 1 Tela</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Dra. Patrícia Marandola - Estética Avançada</h3>
+              <p class="project-description">
+                Landing page de alta conversão para clínica de estética avançada, harmonização facial e ozonioterapia em Cuiabá - MT. Galeria de resultados (antes e depois), prova social, FAQ interativo e agendamento direto via WhatsApp.
+              </p>
+              <div class="project-metrics">
+                <span class="project-metrics-info"><i class="fa-solid fa-sparkles"></i> Alta Conversão • SEO Local Cuiabá</span>
+                <a href="https://drapatriciamarandola.com.br/" target="_blank" rel="noopener noreferrer" class="project-live-link" title="Acessar Site Oficial Dra. Patrícia Marandola">
+                  Site Oficial <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+              <div class="project-footer justify-content-between">
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="mini-pill">HTML5</span>
+                  <span class="mini-pill">Tailwind CSS</span>
+                  <span class="mini-pill">JavaScript</span>
+                  <span class="mini-pill">SEO On-Page</span>
+                </div>
+                <button type="button" class="btn-gallery-trigger" data-gallery-project="lp_patricia" title="Expandir Galeria">
+                  <i class="fa-solid fa-expand"></i> Telas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 9: Landing Page LD Extintores -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="web">
+          <div class="glass-card project-card">
+            <div class="project-img-wrapper" data-gallery-project="lp_ld_extintores" role="button" tabindex="0" title="Clique para expandir e ver telas">
+              <img src="assets/project_lp_ld_extintores.png" alt="LD Extintores e Equipamentos - Site e Simulador de Orçamento" class="project-img">
+              <div class="project-img-overlay">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                <span>Ver Telas em Alta Resolução</span>
+              </div>
+              <span class="project-badge-cat">Web • Multipágina B2B</span>
+              <span class="project-photo-count"><i class="fa-solid fa-image"></i> 1 Tela</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">LD Extintores - Site &amp; Simulador de Orçamento</h3>
+              <p class="project-description">
+                Site institucional multipágina (Home, A Empresa e Trabalhe Conosco) com <strong>Simulador Interativo de Orçamento no WhatsApp</strong> para venda, recarga certificada INMETRO e equipamentos contra incêndio em Bom Jesus - PI.
+              </p>
+              <div class="project-metrics">
+                <span class="project-metrics-info"><i class="fa-solid fa-calculator"></i> Simulador WhatsApp • Multipágina</span>
+                <a href="https://mickael-soares.github.io/lp-lde-extintores/" target="_blank" rel="noopener noreferrer" class="project-live-link" title="Acessar Site LD Extintores">
+                  Site Oficial <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+              <div class="project-footer justify-content-between">
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="mini-pill">HTML5</span>
+                  <span class="mini-pill">CSS3</span>
+                  <span class="mini-pill">JavaScript</span>
+                  <span class="mini-pill">WhatsApp API</span>
+                </div>
+                <button type="button" class="btn-gallery-trigger" data-gallery-project="lp_ld_extintores" title="Expandir Galeria">
+                  <i class="fa-solid fa-expand"></i> Telas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 10: Landing Page Encanto na Mesa CBA -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="web">
+          <div class="glass-card project-card">
+            <div class="project-img-wrapper" data-gallery-project="lp_encanto_mesa" role="button" tabindex="0" title="Clique para expandir e ver telas">
+              <img src="assets/project_lp_encanto_mesa.png" alt="Encanto na Mesa CBA - Festas e Pegue e Monte" class="project-img">
+              <div class="project-img-overlay">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                <span>Ver Telas em Alta Resolução</span>
+              </div>
+              <span class="project-badge-cat">Web • Catálogo Interativo</span>
+              <span class="project-photo-count"><i class="fa-solid fa-image"></i> 1 Tela</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Encanto na Mesa CBA - Festas &amp; Pegue e Monte</h3>
+              <p class="project-description">
+                Landing page responsiva para locação e decoração de festas compactas em Cuiabá - MT. Catálogo interativo com filtro de temas por categoria, feedbacks reais, FAQ transparente e conversão direta via WhatsApp.
+              </p>
+              <div class="project-metrics">
+                <span class="project-metrics-info"><i class="fa-solid fa-filter"></i> Filtro de Temas • SEO Local</span>
+                <a href="https://encantonamesacba.com.br/" target="_blank" rel="noopener noreferrer" class="project-live-link" title="Acessar Site Oficial Encanto na Mesa CBA">
+                  Site Oficial <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+              <div class="project-footer justify-content-between">
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="mini-pill">HTML5</span>
+                  <span class="mini-pill">Tailwind CSS</span>
+                  <span class="mini-pill">JavaScript</span>
+                  <span class="mini-pill">SEO Local</span>
+                </div>
+                <button type="button" class="btn-gallery-trigger" data-gallery-project="lp_encanto_mesa" title="Expandir Galeria">
+                  <i class="fa-solid fa-expand"></i> Telas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 11: Landing Page Ateliê Mimos das Titias -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="web">
+          <div class="glass-card project-card">
+            <div class="project-img-wrapper" data-gallery-project="lp_mimos_titias" role="button" tabindex="0" title="Clique para expandir e ver telas">
+              <img src="assets/project_lp_mimos_titias.png" alt="Ateliê Mimos das Titias - Mini Festa e Papelaria Personalizada" class="project-img">
+              <div class="project-img-overlay">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                <span>Ver Telas em Alta Resolução</span>
+              </div>
+              <span class="project-badge-cat">Web • Orçamento Online</span>
+              <span class="project-photo-count"><i class="fa-solid fa-image"></i> 1 Tela</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Ateliê Mimos das Titias - Mini Festa &amp; Papelaria</h3>
+              <p class="project-description">
+                Landing page de alta conversão para kits festa na mesa (VG/Cuiabá) e papelaria personalizada com envio nacional. Montador de orçamento interativo integrado diretamente ao WhatsApp para agilizar atendimentos.
+              </p>
+              <div class="project-metrics">
+                <span class="project-metrics-info"><i class="fa-solid fa-wand-magic-sparkles"></i> Orçamento Interativo • WhatsApp</span>
+                <a href="https://mickael-soares.github.io/lp-mimos-das-titias/" target="_blank" rel="noopener noreferrer" class="project-live-link" title="Acessar Site Ateliê Mimos das Titias">
+                  Site Oficial <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+              <div class="project-footer justify-content-between">
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="mini-pill">HTML5</span>
+                  <span class="mini-pill">CSS3</span>
+                  <span class="mini-pill">JavaScript</span>
+                  <span class="mini-pill">WhatsApp API</span>
+                </div>
+                <button type="button" class="btn-gallery-trigger" data-gallery-project="lp_mimos_titias" title="Expandir Galeria">
                   <i class="fa-solid fa-expand"></i> Telas
                 </button>
               </div>

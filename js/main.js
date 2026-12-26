@@ -24,6 +24,13 @@ function initThemeToggle() {
   document.documentElement.setAttribute('data-bs-theme', savedTheme);
   updateThemeIcon(savedTheme, themeIcon);
 
+  // Remove bloqueio de transição após primeiro frame para evitar FOUC
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.documentElement.classList.remove('no-theme-transition');
+    });
+  });
+
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
@@ -90,15 +97,36 @@ function initProjectFilters() {
    3. NAVEGAÇÃO E SCROLL SUAVE
    ========================================================================== */
 function initSmoothScroll() {
-  const navLinks = document.querySelectorAll('.nav-link-custom');
-  const trackedElements = document.querySelectorAll('section[id], footer[id]');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link-custom'));
   const navCollapse = document.getElementById('navbarNav');
+  const navbar = document.querySelector('.navbar-custom');
 
-  // Fechar menu mobile ao clicar em um link
+  // Rastreia apenas seções presentes na navbar (evita perda de destaque em seções intermediárias)
+  const navTargets = navLinks
+    .map(link => {
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('#') || href.length <= 1) return null;
+      const el = document.getElementById(href.slice(1));
+      return el ? { id: href.slice(1), el, link } : null;
+    })
+    .filter(Boolean);
+
+  function setActiveNav(targetId) {
+    navLinks.forEach(link => {
+      const isMatch = link.getAttribute('href') === `#${targetId}`;
+      link.classList.toggle('active', isMatch);
+    });
+  }
+
+  // Fechar menu mobile ao clicar em um link e destacar imediatamente
   if (navCollapse && typeof bootstrap !== 'undefined') {
     const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navCollapse, { toggle: false });
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('#') && href.length > 1) {
+          setActiveNav(href.slice(1));
+        }
         if (navCollapse.classList.contains('show')) {
           bsCollapse.hide();
         }
@@ -106,31 +134,47 @@ function initSmoothScroll() {
     });
   }
 
-  window.addEventListener('scroll', () => {
-    let current = '';
+  let ticking = false;
+  function updateActiveSection() {
+    ticking = false;
     const scrollPos = window.scrollY;
     const windowHeight = window.innerHeight;
     const fullHeight = document.documentElement.scrollHeight;
+    const navOffset = (navbar ? navbar.offsetHeight : 72) + 48;
 
-    // Se estiver no final da página, ativa contato
+    let current = navTargets.length > 0 ? navTargets[0].id : '';
+
     if (scrollPos + windowHeight >= fullHeight - 60) {
       current = 'contato';
     } else {
-      trackedElements.forEach(el => {
-        const top = el.offsetTop - 140;
-        if (scrollPos >= top) {
-          current = el.getAttribute('id');
+      for (const item of navTargets) {
+        const rect = item.el.getBoundingClientRect();
+        if (rect.top <= navOffset) {
+          current = item.id;
         }
-      });
+      }
     }
 
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (current && link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
-    });
-  });
+    if (current) {
+      setActiveNav(current);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateActiveSection);
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateActiveSection);
+    }
+  }, { passive: true });
+
+  updateActiveSection();
 }
 
 /* ==========================================================================
@@ -250,6 +294,54 @@ const projectGalleries = {
       {
         src: 'assets/project_condo_login.png',
         caption: 'Tela de Autenticação - Acesso de Portaria e Síndico com Atalho Direto ao Portal Autônomo do Proprietário'
+      }
+    ]
+  },
+  lp_patricia: {
+    title: 'Dra. Patrícia Botelho Marandola - Estética Avançada',
+    category: 'Web • Estética & Saúde',
+    liveUrl: 'https://drapatriciamarandola.com.br/',
+    liveLabel: 'Acessar Site Oficial',
+    slides: [
+      {
+        src: 'assets/project_lp_patricia.png',
+        caption: 'Landing Page Oficial - Estética Avançada, Harmonização Facial e Ozonioterapia em Cuiabá - MT'
+      }
+    ]
+  },
+  lp_ld_extintores: {
+    title: 'LD Extintores - Site & Simulador de Orçamento',
+    category: 'Web • Multipágina B2B',
+    liveUrl: 'https://mickael-soares.github.io/lp-lde-extintores/',
+    liveLabel: 'Acessar Site Oficial',
+    slides: [
+      {
+        src: 'assets/project_lp_ld_extintores.png',
+        caption: 'Site Institucional Multipágina com Simulador Interativo de Orçamento no WhatsApp'
+      }
+    ]
+  },
+  lp_encanto_mesa: {
+    title: 'Encanto na Mesa CBA - Festas & Pegue e Monte',
+    category: 'Web • Catálogo Interativo',
+    liveUrl: 'https://encantonamesacba.com.br/',
+    liveLabel: 'Acessar Site Oficial',
+    slides: [
+      {
+        src: 'assets/project_lp_encanto_mesa.png',
+        caption: 'Landing Page Responsiva com Catálogo Interativo de Temas e Conversão Direta via WhatsApp'
+      }
+    ]
+  },
+  lp_mimos_titias: {
+    title: 'Ateliê Mimos das Titias - Mini Festa & Papelaria',
+    category: 'Web • Orçamento Online',
+    liveUrl: 'https://mickael-soares.github.io/lp-mimos-das-titias/',
+    liveLabel: 'Acessar Site Oficial',
+    slides: [
+      {
+        src: 'assets/project_lp_mimos_titias.png',
+        caption: 'Landing Page de Conversão com Montador de Orçamento Interativo Integrado ao WhatsApp'
       }
     ]
   }
