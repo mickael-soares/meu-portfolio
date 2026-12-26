@@ -87,9 +87,9 @@ Aberto a **novas oportunidades e contratações**.
 ---
 
 ### 5. Condo Access Management - Controle de Portaria & Temporada (Airbnb)
-> *Status: Ambiente Privado • Em Produção*
+> *Status: Projeto Doado ao Condomínio • Em Produção*
 
-* Sistema corporativo em produção para controle de acesso de moradores fixos e locações por temporada (*short-stay* / Airbnb / Booking) com *self check-in*.
+* Idealizado e desenvolvido como doação em produção para resolver um problema real de controle de acesso do meu condomínio — moradores fixos e locações por temporada (*short-stay* / Airbnb / Booking) com *self check-in*.
 * Armazenamento seguro de documentos sensíveis no **Cloudflare R2** via URLs pré-assinadas temporárias (15 min) em estrita conformidade com a **LGPD** e isolamento **Row-Level Security (RLS)** no Supabase.
 * **Stack:** Next.js 15, React 19, TypeScript, Supabase (PostgreSQL RLS), Cloudflare R2, Tailwind CSS v4.
 * 🔗 [Acessar Aplicação](https://condo.tisuportems.com.br)

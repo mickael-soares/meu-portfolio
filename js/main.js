@@ -60,35 +60,49 @@ function initProjectFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-item');
 
+  function applyFilter(filterValue, immediate = false) {
+    projectCards.forEach(card => {
+      if (card._filterTimeout) {
+        clearTimeout(card._filterTimeout);
+      }
+
+      const category = card.getAttribute('data-category') || '';
+      const matches = filterValue === 'all' || category.split(' ').includes(filterValue);
+
+      if (immediate) {
+        card.style.display = matches ? '' : 'none';
+        card.style.opacity = matches ? '1' : '0';
+        card.style.transform = matches ? 'scale(1)' : 'scale(0.95)';
+        return;
+      }
+
+      if (matches) {
+        card.style.display = '';
+        card._filterTimeout = setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        }, 50);
+      } else {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.95)';
+        card._filterTimeout = setTimeout(() => {
+          card.style.display = 'none';
+        }, 300);
+      }
+    });
+  }
+
+  // Aplica filtro padrão ativo na carga inicial (sem flash)
+  const initialActive = document.querySelector('.filter-btn.active');
+  if (initialActive) {
+    applyFilter(initialActive.getAttribute('data-filter'), true);
+  }
+
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const filterValue = btn.getAttribute('data-filter');
-
-      projectCards.forEach(card => {
-        if (card._filterTimeout) {
-          clearTimeout(card._filterTimeout);
-        }
-
-        const category = card.getAttribute('data-category') || '';
-        const matches = filterValue === 'all' || category.split(' ').includes(filterValue);
-
-        if (matches) {
-          card.style.display = '';
-          card._filterTimeout = setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          }, 50);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'scale(0.95)';
-          card._filterTimeout = setTimeout(() => {
-            card.style.display = 'none';
-          }, 300);
-        }
-      });
+      applyFilter(btn.getAttribute('data-filter'), false);
     });
   });
 }
@@ -275,7 +289,7 @@ const projectGalleries = {
   },
   condo_access: {
     title: 'Condo Access - Portaria & Hóspedes Temporada',
-    category: 'SaaS / Portaria & Short-Stay • Em Produção',
+    category: 'Portaria & Short-Stay • Doação em Produção',
     liveUrl: 'https://condo.tisuportems.com.br',
     liveLabel: 'Acessar Aplicação',
     slides: [
