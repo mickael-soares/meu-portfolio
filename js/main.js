@@ -318,20 +318,20 @@ const projectGalleries = {
     liveLabel: 'Acessar Site Oficial',
     slides: [
       {
-        src: 'assets/project_lp_patricia.png',
+        src: 'assets/project_lp_patricia.jpg',
         caption: 'Landing Page Oficial (Tailwind local, CSP/HSTS e LGPD) integrada a CRM, Bot 24h WhatsApp/Instagram e Google Agenda'
       }
     ]
   },
   lp_ld_extintores: {
     title: 'LD Extintores - Site & Simulador de Orçamento',
-    category: 'Web • Multipágina B2B',
+    category: 'Web • Em Fase de Aprovação',
     liveUrl: 'https://mickael-soares.github.io/lp-lde-extintores/',
-    liveLabel: 'Acessar Site Oficial',
+    liveLabel: 'Ver Prévia Online',
     slides: [
       {
-        src: 'assets/project_lp_ld_extintores.png',
-        caption: 'Site Institucional Multipágina com Simulador Interativo de Orçamento no WhatsApp'
+        src: 'assets/project_lp_ld_extintores.jpg',
+        caption: 'Prévia em Fase de Aprovação - Site Institucional Multipágina com Simulador Interativo de Orçamento no WhatsApp'
       }
     ]
   },
@@ -342,20 +342,20 @@ const projectGalleries = {
     liveLabel: 'Acessar Site Oficial',
     slides: [
       {
-        src: 'assets/project_lp_encanto_mesa.png',
+        src: 'assets/project_lp_encanto_mesa.jpg',
         caption: 'Landing Page Responsiva com Catálogo Interativo de Temas e Conversão Direta via WhatsApp'
       }
     ]
   },
   lp_mimos_titias: {
     title: 'Ateliê Mimos das Titias - Mini Festa & Papelaria',
-    category: 'Web • Orçamento Online',
+    category: 'Web • Em Fase de Aprovação',
     liveUrl: 'https://mickael-soares.github.io/lp-mimos-das-titias/',
-    liveLabel: 'Acessar Site Oficial',
+    liveLabel: 'Ver Prévia Online',
     slides: [
       {
-        src: 'assets/project_lp_mimos_titias.png',
-        caption: 'Landing Page de Conversão com Montador de Orçamento Interativo Integrado ao WhatsApp'
+        src: 'assets/project_lp_mimos_titias.jpg',
+        caption: 'Prévia em Fase de Aprovação - Landing Page com Montador de Orçamento Interativo Integrado ao WhatsApp'
       }
     ]
   }
