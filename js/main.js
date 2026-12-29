@@ -312,14 +312,14 @@ const projectGalleries = {
     ]
   },
   lp_patricia: {
-    title: 'Dra. Patrícia Botelho Marandola - Estética Avançada',
-    category: 'Web • Estética & Saúde',
+    title: 'Dra. Patrícia Marandola - LP, CRM & Bot 24h',
+    category: 'Web • CRM & Bot WhatsApp/IG',
     liveUrl: 'https://drapatriciamarandola.com.br/',
     liveLabel: 'Acessar Site Oficial',
     slides: [
       {
         src: 'assets/project_lp_patricia.png',
-        caption: 'Landing Page Oficial - Estética Avançada, Harmonização Facial e Ozonioterapia em Cuiabá - MT'
+        caption: 'Landing Page Oficial (Tailwind local, CSP/HSTS e LGPD) integrada a CRM, Bot 24h WhatsApp/Instagram e Google Agenda'
       }
     ]
   },
