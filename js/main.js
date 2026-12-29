@@ -195,39 +195,6 @@ function initSmoothScroll() {
    4. GALERIA DE TELAS DOS PROJETOS (MODAL & CARROSSEL / PASSADOR)
    ========================================================================== */
 const projectGalleries = {
-  agendamento_saas: {
-    title: 'Agendamento Online - Multi-Segmento SaaS',
-    category: 'SaaS • Multi-Segmento',
-    liveUrl: 'https://agendamento.tisuportems.com.br',
-    liveLabel: 'Acessar Sistema Online',
-    slides: [
-      {
-        src: 'assets/project_agendamento.png',
-        caption: 'Painel da Empresa - Visão Geral de Atendimentos, Profissionais, Salas e Clientes'
-      },
-      {
-        src: 'assets/project_agendamento_login.png',
-        caption: 'Tela de Autenticação e Entrada no Sistema Multi-tenant'
-      }
-    ]
-  },
-  cobranca_saas: {
-    title: 'Sistema de Cobrança',
-    category: 'Fintech • Cobrança & Mensageria',
-    liveUrl: 'https://cobranca.tisuportems.com.br',
-    liveLabel: 'Acessar Sistema Online',
-    slides: [
-      {
-        src: 'assets/project_cobranca.png',
-        caption: 'Gestão de Equipe, Perfis e Simulação de Disparo de Régua Automatizada (WhatsApp / PIX)'
-      },
-      {
-        src: 'assets/project_cobranca_login.png',
-        caption: 'Portal TISUPORTEMS PAY - Acesso Seguro com Autenticação e Perfis'
-      }
-    ]
-  },
-
   pontosmart: {
     title: 'PontoSmart - Ponto Eletrônico & IA Facial',
     category: 'SaaS • Biometria Facial & PWA',

@@ -56,27 +56,7 @@ Aberto a **novas oportunidades e contratações**.
 
 ---
 
-### 2. Sistema de Agendamento Online - SaaS Multi-Tenant
-> *Status: Em Produção • Ambiente Corporativo*
-
-* Plataforma completa de agendamento online 24/7 para clínicas, consultórios, estética e serviços.
-* Gestão dinâmica de salas, cabines, equipes, regras de antecedência e link público exclusivo por cliente.
-* **Stack:** Next.js 16, React 19, TypeScript, Prisma ORM, PostgreSQL, Tailwind CSS.
-* 🔗 [Acessar Sistema Online](https://agendamento.tisuportems.com.br)
-
----
-
-### 3. Sistema de Cobrança & Gestão Recorrente - Fintech SaaS
-> *Status: Em Produção • Ambiente Corporativo*
-
-* Arquitetura corporativa em NestJS e Next.js para faturamento, gestão de inadimplência e conciliação bancária.
-* Réguas automatizadas de cobrança via WhatsApp (E.164) e E-mail, emissão de PIX Dinâmico com QR Code e precisão contábil em centavos.
-* **Stack:** NestJS, Next.js, TypeScript, PostgreSQL, Supabase, Prisma ORM.
-* 🔗 [Acessar Sistema Online](https://cobranca.tisuportems.com.br)
-
----
-
-### 4. Portal do Cliente & Service Desk - Gestão de Chamados
+### 2. Portal do Cliente & Service Desk - Gestão de Chamados
 > *Status: Em Produção • Ambiente Corporativo*
 
 * Sistema corporativo de helpdesk e chamados para atendimento B2B com controle estrito de **SLAs**.
@@ -86,7 +66,7 @@ Aberto a **novas oportunidades e contratações**.
 
 ---
 
-### 5. Condo Access Management - Controle de Portaria & Temporada (Airbnb)
+### 3. Condo Access Management - Controle de Portaria & Temporada (Airbnb)
 > *Status: Projeto Doado ao Condomínio • Em Produção*
 
 * Idealizado e desenvolvido como doação em produção para resolver um problema real de controle de acesso do meu condomínio - moradores fixos e locações por temporada (*short-stay* / Airbnb / Booking) com *self check-in*.
@@ -96,7 +76,7 @@ Aberto a **novas oportunidades e contratações**.
 
 ---
 
-### 6. Microsserviço Financeiro - Arquitetura de Alta Performance
+### 4. Microsserviço Financeiro - Arquitetura de Alta Performance
 > *Status: Código Aberto • Repositório Público*
 
 * Processamento assíncrono de transações financeiras com foco em resiliência e concorrência.
@@ -106,7 +86,7 @@ Aberto a **novas oportunidades e contratações**.
 
 ---
 
-### 7. TISUPORTEMS - Presença Web & Landing Page Corporativa
+### 5. TISUPORTEMS - Presença Web & Landing Page Corporativa
 > *Status: Em Produção • Live*
 
 * **Performance Extrema:** Pontuação **100/100 no Google Lighthouse (Core Web Vitals)** com carregamento inferior a 1 segundo.
