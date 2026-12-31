@@ -35,6 +35,19 @@
 </head>
 <body>
 
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Splash Intro (Reels-inspired zoom + fade) -->
+  <div class="intro-splash" id="introSplash" role="presentation" aria-hidden="true">
+    <div class="intro-splash-inner">
+      <div class="intro-splash-ring"></div>
+      <span class="intro-splash-logo gradient-text">&lt;Mickael Dias /&gt;</span>
+      <span class="intro-splash-sub">Fullstack • Infraestrutura • IA</span>
+      <div class="intro-splash-line"></div>
+    </div>
+  </div>
+
   <!-- ==========================================================================
        1. NAVBAR / HEADER
        ========================================================================== -->
@@ -85,7 +98,8 @@
        2. HERO SECTION
        ========================================================================= -->
   <section id="hero" class="hero-section">
-    <div class="container">
+    <canvas id="heroParticles" class="hero-particles" aria-hidden="true"></canvas>
+    <div class="container position-relative" style="z-index: 2;">
       <div class="row align-items-center gy-5">
         <div class="col-lg-10 mx-auto text-center d-flex flex-column align-items-center">
           
@@ -114,7 +128,7 @@
               <i class="fa-solid fa-envelope"></i> gumimds@gmail.com
             </a>
             <span class="hero-contact-chip" title="Localização">
-              <i class="fa-solid fa-location-dot"></i> Cuiabá / Várzea Grande - MT
+              <i class="fa-solid fa-location-dot"></i> Cuiabá / Várzea Grande, MT
             </span>
             <a href="https://github.com/mickael-soares" target="_blank" rel="noopener noreferrer" class="hero-social-chip" title="GitHub Mickael Dias" aria-label="GitHub">
               <i class="fa-brands fa-github"></i>
@@ -175,7 +189,7 @@
 
             <h3 class="fs-4 mb-2">Visão de Ponta a Ponta</h3>
             <p class="about-bio mb-3">
-              <strong>Mickael Dias Soares</strong> - Desenvolvedor Fullstack com <strong>+10 anos em Infraestrutura &amp; Governança de TI</strong>, entregando sistemas escaláveis, seguros e em conformidade (<strong>Portaria 671 MTE</strong> / <strong>LGPD</strong>).
+              <strong>Mickael Dias Soares</strong>, Desenvolvedor Fullstack com <strong>+10 anos em Infraestrutura &amp; Governança de TI</strong>, entregando sistemas escaláveis, seguros e em conformidade (<strong>Portaria 671 MTE</strong> / <strong>LGPD</strong>).
             </p>
 
             <ul class="about-checklist mb-4">
@@ -468,6 +482,181 @@
   </section>
 
   <!-- ==========================================================================
+       4.5. SCROLLYTELLING SHOWCASE (REELS-INSPIRED)
+       ========================================================================== -->
+  <section id="showcase3d" class="section-padding showcase-3d-section">
+    <div class="container">
+      <div class="text-center section-header">
+        <span class="section-subtitle">Showcase Interativo 3D</span>
+        <h2 class="section-title">Arquitetura em Movimento</h2>
+        <p class="text-muted mx-auto" style="max-width: 640px;">
+          Navegue pelos sistemas principais em perspectiva 3D. Clique em qualquer card para trazer ao centro ou expandir em alta resolução.
+        </p>
+      </div>
+
+      <div class="carousel-3d-stage" id="carousel3dStage">
+        <div class="carousel-3d-track" id="carousel3dTrack">
+          <div class="carousel-3d-card is-active" data-index="0" data-gallery-id="pontosmart">
+            <img src="assets/project_pontosmart.png" alt="PontoSmart: IA Facial e Portaria 671" loading="lazy">
+            <div class="carousel-3d-overlay">
+              <span class="carousel-3d-tag">SaaS • IA Facial</span>
+              <h3>PontoSmart</h3>
+              <p>Biometria no navegador • PWA Offline-First</p>
+            </div>
+          </div>
+
+          <div class="carousel-3d-card" data-index="1" data-gallery-id="condo_access">
+            <img src="assets/project_condo_access.png" alt="Condo Access: Portaria e Temporada" loading="lazy">
+            <div class="carousel-3d-overlay">
+              <span class="carousel-3d-tag">Next.js 15 • LGPD</span>
+              <h3>Condo Access</h3>
+              <p>Portaria &amp; Hóspedes • Supabase RLS</p>
+            </div>
+          </div>
+
+          <div class="carousel-3d-card" data-index="2" data-gallery-id="health_monitor">
+            <img src="assets/project_health_monitor.png" alt="Central de Operações e Health Check" loading="lazy">
+            <div class="carousel-3d-overlay">
+              <span class="carousel-3d-tag">DevOps • Observabilidade</span>
+              <h3>Health Check</h3>
+              <p>Uptime 24/7 • SSL &amp; Certificado A1</p>
+            </div>
+          </div>
+
+          <div class="carousel-3d-card" data-index="3" data-gallery-id="portal_chamados">
+            <img src="assets/project_portal_chamados.png" alt="Portal de Chamados e Service Desk" loading="lazy">
+            <div class="carousel-3d-overlay">
+              <span class="carousel-3d-tag">Helpdesk • SLA</span>
+              <h3>Portal de Chamados</h3>
+              <p>Tickets em tempo real • Perfis RBAC</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-3d-floor-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="carousel-3d-controls">
+        <button type="button" class="carousel-3d-btn" id="c3dPrev" aria-label="Projeto anterior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="carousel-3d-dots" id="c3dDots"></div>
+        <button type="button" class="carousel-3d-btn" id="c3dNext" aria-label="Próximo projeto">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cena: Convergência Desktop -> Mobile (PontoSmart "No bolso") -->
+  <section id="pontosmartScene" class="section-padding convergence-section">
+    <div class="container">
+      <div class="convergence-grid">
+        <div class="convergence-copy">
+          <span class="section-subtitle">PWA Offline-First</span>
+          <h2 class="section-title convergence-title">
+            Do desktop<br><span class="gradient-text">direto pro bolso.</span>
+          </h2>
+          <p class="text-muted mb-3">
+            O <strong>PontoSmart</strong> combina painel administrativo completo com quiosque biométrico em tela cheia para tablets e smartphones, mesmo sem internet.
+          </p>
+          <div class="convergence-badges">
+            <span class="mini-pill"><i class="fa-solid fa-brain me-1"></i> Face-API Local</span>
+            <span class="mini-pill"><i class="fa-solid fa-wifi me-1"></i> Sync Offline</span>
+            <span class="mini-pill"><i class="fa-solid fa-bolt me-1"></i> Cache RAM 0ms</span>
+          </div>
+        </div>
+
+        <div class="convergence-stage" id="convergenceStage">
+          <div class="convergence-glow" aria-hidden="true"></div>
+          <div class="convergence-desktop-card" id="convDesktop">
+            <div class="mockup-topbar">
+              <span></span><span></span><span></span>
+              <small>PontoSmart • Quiosque Desktop</small>
+            </div>
+            <img src="assets/project_pontosmart.png" alt="PontoSmart Desktop" loading="lazy">
+          </div>
+
+          <div class="convergence-float-badge badge-a" id="convBadgeA">
+            <i class="fa-solid fa-shield-halved"></i> Portaria 671 MTE
+          </div>
+          <div class="convergence-float-badge badge-b" id="convBadgeB">
+            <i class="fa-solid fa-location-crosshairs"></i> Cerca GPS
+          </div>
+
+          <div class="convergence-phone-mockup" id="convPhone">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="assets/pontosmart_mobile_quiosque.png" alt="PontoSmart Mobile PWA" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cena: Split Reveal ("Infra" <-> "Fullstack & IA") -->
+  <section id="splitReveal" class="split-reveal-section">
+    <div class="split-reveal-inner" id="splitRevealInner">
+      <div class="split-panel split-left" id="splitLeft">
+        <span class="split-kicker">+10 Anos</span>
+        <h3>Infra &amp;<br>Governança</h3>
+        <p>Redes, AD, SLA, Segurança &amp; Compliance</p>
+      </div>
+      <div class="split-seam" aria-hidden="true"></div>
+      <div class="split-center-reveal" id="splitCenter">
+        <span class="section-subtitle">Ponte Rara no Mercado</span>
+        <h3 class="gradient-text">Engenharia de Ponta a Ponta</h3>
+        <p class="text-muted mb-0">Do cabo de rede e RLS no banco até IA no navegador e edge deploy.</p>
+      </div>
+      <div class="split-panel split-right" id="splitRight">
+        <span class="split-kicker">Atual</span>
+        <h3>Fullstack<br>&amp; IA</h3>
+        <p>React, Node, PostgreSQL, PWA &amp; Cloudflare</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cena: Monitor Showcase ("Em Produção 24/7") -->
+  <section id="monitorShowcase" class="section-padding monitor-section">
+    <div class="container">
+      <div class="text-center section-header">
+        <span class="section-subtitle">Ambiente Real</span>
+        <h2 class="section-title">Painéis em Produção 24/7</h2>
+      </div>
+
+      <div class="monitor-tabs" role="tablist" aria-label="Alternar sistemas no monitor">
+        <button type="button" class="monitor-tab active" data-screen="health" role="tab" aria-selected="true">
+          <i class="fa-solid fa-heart-pulse me-1"></i> Health Check
+        </button>
+        <button type="button" class="monitor-tab" data-screen="condo" role="tab" aria-selected="false">
+          <i class="fa-solid fa-building-shield me-1"></i> Condo Access
+        </button>
+        <button type="button" class="monitor-tab" data-screen="portal" role="tab" aria-selected="false">
+          <i class="fa-solid fa-headset me-1"></i> Portal de Chamados
+        </button>
+      </div>
+
+      <div class="monitor-frame-wrapper" id="monitorFrame">
+        <div class="monitor-ambient-glow" aria-hidden="true"></div>
+        <div class="monitor-bezel">
+          <div class="monitor-camera" aria-hidden="true"></div>
+          <div class="monitor-screen">
+            <img src="assets/project_health_monitor.png" alt="Painel Health Check em produção" class="monitor-img is-active" data-screen-img="health" loading="lazy">
+            <img src="assets/project_condo_access.png" alt="Painel Condo Access em produção" class="monitor-img" data-screen-img="condo" loading="lazy">
+            <img src="assets/project_portal_chamados.png" alt="Portal de Chamados em produção" class="monitor-img" data-screen-img="portal" loading="lazy">
+          </div>
+          <div class="monitor-caption" id="monitorCaption">
+            Central de Operações: Uptime, rotas HTTP, latência e expiração SSL / A1 ICP-Brasil em tempo real.
+          </div>
+        </div>
+        <div class="monitor-stand" aria-hidden="true">
+          <div class="monitor-neck"></div>
+          <div class="monitor-base"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
        5. PORTFOLIO & CASE STUDIES
        ========================================================================== -->
   <section id="portfolio" class="section-padding bg-secondary-custom">
@@ -502,7 +691,7 @@
               <span class="project-photo-count"><i class="fa-solid fa-images"></i> 2 Telas (Desktop &amp; Mobile)</span>
             </div>
             <div class="project-content">
-              <h3 class="project-title">PontoSmart - Ponto Eletrônico &amp; IA Facial</h3>
+              <h3 class="project-title">PontoSmart: Ponto Eletrônico &amp; IA Facial</h3>
               <p class="project-description">
                 SaaS REP-P conforme <strong>Portaria 671 MTE / LGPD</strong> com IA Facial no navegador (Face-API), cerca GPS, PWA Offline-First (IndexedDB), Cache RAM (0 ms) e Cold-Start Proxy no Cloudflare.
               </p>
@@ -613,7 +802,7 @@
               <span class="project-photo-count"><i class="fa-solid fa-image"></i> 1 Tela</span>
             </div>
             <div class="project-content">
-              <h3 class="project-title">Site &amp; Landing Page - TI Suporte MS</h3>
+              <h3 class="project-title">Site &amp; Landing Page: TI Suporte MS</h3>
               <p class="project-description">
                 Presença digital corporativa e página de captura B2B ultrarrápida. Design responsivo, SEO estruturado W3C, nota máxima no <strong>Google Lighthouse</strong> e conversão via WhatsApp.
               </p>
@@ -642,7 +831,7 @@
         <div class="col-md-6 col-xl-4 project-item" data-category="systems">
           <div class="glass-card project-card">
             <div class="project-img-wrapper" data-gallery-project="condo_access" role="button" tabindex="0" title="Clique para expandir e ver telas">
-              <img src="assets/project_condo_access.png" alt="Condo Access Management - Controle de Portaria e Temporada" class="project-img" loading="lazy" decoding="async">
+              <img src="assets/project_condo_access.png" alt="Condo Access Management: Controle de Portaria e Temporada" class="project-img" loading="lazy" decoding="async">
               <div class="project-img-overlay">
                 <i class="fa-solid fa-magnifying-glass-plus"></i>
                 <span>Ver Telas em Alta Resolução</span>
@@ -651,7 +840,7 @@
               <span class="project-photo-count"><i class="fa-solid fa-images"></i> 4 Telas</span>
             </div>
             <div class="project-content">
-              <h3 class="project-title">Condo Access - Portaria &amp; Hóspedes (Airbnb)</h3>
+              <h3 class="project-title">Condo Access: Portaria &amp; Hóspedes (Airbnb)</h3>
               <p class="project-description">
                 Idealizado e <strong>doado em produção</strong> para controle de acesso do meu condomínio (moradores e Airbnb/Booking). Self check-in, <strong>Supabase RLS</strong> e documentos no <strong>Cloudflare R2</strong> (LGPD).
               </p>
@@ -680,7 +869,7 @@
         <div class="col-md-6 col-xl-4 project-item" data-category="web">
           <div class="glass-card project-card">
             <div class="project-img-wrapper" data-gallery-project="lp_patricia" role="button" tabindex="0" title="Clique para expandir e ver telas">
-              <img src="assets/project_lp_patricia.jpg" alt="Landing Page Dra. Patrícia Botelho Marandola - Estética Avançada" class="project-img" loading="lazy" decoding="async">
+              <img src="assets/project_lp_patricia.jpg" alt="Landing Page Dra. Patrícia Botelho Marandola: Estética Avançada" class="project-img" loading="lazy" decoding="async">
               <div class="project-img-overlay">
                 <i class="fa-solid fa-magnifying-glass-plus"></i>
                 <span>Ver Telas em Alta Resolução</span>
@@ -689,7 +878,7 @@
               <span class="project-photo-count"><i class="fa-solid fa-image"></i> 1 Tela</span>
             </div>
             <div class="project-content">
-              <h3 class="project-title">Dra. Patrícia Marandola - LP, CRM &amp; Bot 24h</h3>
+              <h3 class="project-title">Dra. Patrícia Marandola: LP, CRM &amp; Bot 24h</h3>
               <p class="project-description">
                 Landing Page de alta performance (Tailwind local, <strong>CSP/HSTS</strong> e <strong>LGPD</strong>) integrada a <strong>CRM com funil Kanban</strong>, <strong>bot 24h</strong> no WhatsApp/Instagram e Google Agenda.
               </p>
@@ -718,7 +907,7 @@
         <div class="col-md-6 col-xl-4 project-item" data-category="web">
           <div class="glass-card project-card">
             <div class="project-img-wrapper" data-gallery-project="lp_ld_extintores" role="button" tabindex="0" title="Clique para expandir e ver telas">
-              <img src="assets/project_lp_ld_extintores.jpg" alt="LD Extintores e Equipamentos - Site e Simulador de Orçamento" class="project-img" loading="lazy" decoding="async">
+              <img src="assets/project_lp_ld_extintores.jpg" alt="LD Extintores e Equipamentos: Site e Simulador de Orçamento" class="project-img" loading="lazy" decoding="async">
               <div class="project-img-overlay">
                 <i class="fa-solid fa-magnifying-glass-plus"></i>
                 <span>Ver Telas em Alta Resolução</span>
@@ -727,7 +916,7 @@
               <span class="project-photo-count"><i class="fa-solid fa-image"></i> 1 Tela</span>
             </div>
             <div class="project-content">
-              <h3 class="project-title">LD Extintores - Site &amp; Simulador de Orçamento</h3>
+              <h3 class="project-title">LD Extintores: Site &amp; Simulador de Orçamento</h3>
               <p class="project-description">
                 Site institucional multipágina em <strong>fase de aprovação</strong> (Home, A Empresa e Carreiras) com <strong>Simulador Interativo de Orçamento no WhatsApp</strong> para equipamentos contra incêndio.
               </p>
@@ -756,7 +945,7 @@
         <div class="col-md-6 col-xl-4 project-item" data-category="web">
           <div class="glass-card project-card">
             <div class="project-img-wrapper" data-gallery-project="lp_encanto_mesa" role="button" tabindex="0" title="Clique para expandir e ver telas">
-              <img src="assets/project_lp_encanto_mesa.jpg" alt="Encanto na Mesa CBA - Festas e Pegue e Monte" class="project-img" loading="lazy" decoding="async">
+              <img src="assets/project_lp_encanto_mesa.jpg" alt="Encanto na Mesa CBA: Festas e Pegue e Monte" class="project-img" loading="lazy" decoding="async">
               <div class="project-img-overlay">
                 <i class="fa-solid fa-magnifying-glass-plus"></i>
                 <span>Ver Telas em Alta Resolução</span>
@@ -765,9 +954,9 @@
               <span class="project-photo-count"><i class="fa-solid fa-image"></i> 1 Tela</span>
             </div>
             <div class="project-content">
-              <h3 class="project-title">Encanto na Mesa CBA - Festas &amp; Pegue e Monte</h3>
+              <h3 class="project-title">Encanto na Mesa CBA: Festas &amp; Pegue e Monte</h3>
               <p class="project-description">
-                Landing page responsiva para locação e decoração de festas compactas em Cuiabá - MT. Catálogo interativo com filtro de temas por categoria, feedbacks reais, FAQ transparente e WhatsApp.
+                Landing page responsiva para locação e decoração de festas compactas em Cuiabá, MT. Catálogo interativo com filtro de temas por categoria, feedbacks reais, FAQ transparente e WhatsApp.
               </p>
               <div class="project-metrics">
                 <span class="project-metrics-info"><i class="fa-solid fa-filter"></i> Filtro de Temas • SEO Local</span>
@@ -794,7 +983,7 @@
         <div class="col-md-6 col-xl-4 project-item" data-category="web">
           <div class="glass-card project-card">
             <div class="project-img-wrapper" data-gallery-project="lp_mimos_titias" role="button" tabindex="0" title="Clique para expandir e ver telas">
-              <img src="assets/project_lp_mimos_titias.jpg" alt="Ateliê Mimos das Titias - Mini Festa e Papelaria Personalizada" class="project-img" loading="lazy" decoding="async">
+              <img src="assets/project_lp_mimos_titias.jpg" alt="Ateliê Mimos das Titias: Mini Festa e Papelaria Personalizada" class="project-img" loading="lazy" decoding="async">
               <div class="project-img-overlay">
                 <i class="fa-solid fa-magnifying-glass-plus"></i>
                 <span>Ver Telas em Alta Resolução</span>
@@ -803,7 +992,7 @@
               <span class="project-photo-count"><i class="fa-solid fa-image"></i> 1 Tela</span>
             </div>
             <div class="project-content">
-              <h3 class="project-title">Ateliê Mimos das Titias - Mini Festa &amp; Papelaria</h3>
+              <h3 class="project-title">Ateliê Mimos das Titias: Mini Festa &amp; Papelaria</h3>
               <p class="project-description">
                 Landing page em <strong>fase de aprovação</strong> para kits festa na mesa (VG/Cuiabá) e papelaria personalizada com envio nacional. Montador de orçamento interativo integrado ao WhatsApp.
               </p>
@@ -903,7 +1092,7 @@
             <i class="fa-solid fa-envelope"></i> gumimds@gmail.com
           </a>
           <span class="hero-contact-chip" title="Localização">
-            <i class="fa-solid fa-location-dot"></i> Cuiabá / Várzea Grande - MT
+            <i class="fa-solid fa-location-dot"></i> Cuiabá / Várzea Grande, MT
           </span>
           <a href="https://github.com/mickael-soares" target="_blank" rel="noopener noreferrer" class="hero-social-chip" title="GitHub Mickael Dias" aria-label="GitHub">
             <i class="fa-brands fa-github"></i>
@@ -977,6 +1166,10 @@
 
   <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Motion Libraries (GSAP ScrollTrigger) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   
   <!-- Custom JS -->
   <script src="js/main.js"></script>
